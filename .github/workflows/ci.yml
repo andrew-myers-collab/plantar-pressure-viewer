@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        run: python -m plantar_pressure_viewer metrics --frames samples/walk_asym.csv --layout samples/layout.csv
+      - name: Samples are reproducible
+        run: |
+          python tools/gen_samples.py
+          git diff --exit-code samples/
+      - name: Check clean sample
+        run: python -m plantar_pressure_viewer check --frames samples/walk_even.csv --layout samples/layout.csv
