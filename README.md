@@ -1,5 +1,7 @@
 # plantar-pressure-viewer
 
+[![ci](https://github.com/andrew-myers-collab/plantar-pressure-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/plantar-pressure-viewer/actions/workflows/ci.yml)
+
 > **Not a medical device.** This is a signal-processing demonstration. It gives no diagnosis, no risk score, and no clinical thresholds. It makes no health claims (see the FDA general wellness guidance in the references).
 
 In-shoe pressure insoles write long frame logs that are hard to read without vendor software, and the common step metrics (peak pressure, pressure-time integral) are computed in different ways by different tools. This tool reads a synthetic frame log and a sensor layout, finds each step, computes peak pressure, two stated pressure-time integrals, contact area, and a left/right symmetry index per step and foot region, and draws an SVG heat map. Python standard library only.
